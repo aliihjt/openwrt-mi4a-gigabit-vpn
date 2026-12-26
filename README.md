@@ -5,7 +5,7 @@ sends selected devices out through an **OpenVPN tunnel**, while the rest of the 
 uses the normal internet — with an automatic **failover watchdog** that keeps the
 tunnel up.
 
-<a href="https://www.buymeacoffee.com/4liihjt"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
+<a href="https://nowpayments.io/donation/aliihjt"><img src="https://img.shields.io/badge/Donate_with-crypto-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Donate with crypto" height="35"></a>
 
 - **Device:** Xiaomi Mi Router 4A Gigabit Edition, **v1** (MediaTek MT7621, ramips/mt7621)
 - **Firmware:** OpenWrt 25.12.7
