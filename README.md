@@ -5,6 +5,8 @@ sends selected devices out through an **OpenVPN tunnel**, while the rest of the 
 uses the normal internet — with an automatic **failover watchdog** that keeps the
 tunnel up.
 
+<a href="https://www.buymeacoffee.com/4liihjt"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
+
 - **Device:** Xiaomi Mi Router 4A Gigabit Edition, **v1** (MediaTek MT7621, ramips/mt7621)
 - **Firmware:** OpenWrt 25.12.7
 - **Pattern:** policy-routed *split tunnel* — one Wi-Fi SSID goes through the VPN, the
