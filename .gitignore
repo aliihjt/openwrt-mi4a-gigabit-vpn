@@ -1,0 +1,20 @@
+# OpenWrt firmware images — download from openwrt.org (see README), don't commit
+*.bin
+sha256sums
+sha256sums.asc
+
+# Secrets — never commit real VPN credentials, keys, or certificates
+userpass*.txt
+current_account
+*.key
+*.crt
+*.pem
+*.p12
+
+# Real OpenVPN configs — keep only the *.ovpn.example templates
+*.ovpn
+!*.ovpn.example
+
+# Editor / OS noise
+*.swp
+.DS_Store

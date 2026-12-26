@@ -1,0 +1,31 @@
+#!/bin/sh
+# OpenVPN route-up hook: build the policy route for the split tunnel.
+#
+# OpenVPN runs this (via `script-security 2` + `route-up`) once the tunnel is up
+# and $dev / pushed gateway are known. It installs a default route via the tunnel
+# into a dedicated table, and an `ip rule` so that only the VPN subnet uses it.
+#
+# Install: copy to /etc/openvpn/vpnroute.sh, `chmod +x`, and in the client config:
+#     script-security 2
+#     route-nopull
+#     route-up /etc/openvpn/vpnroute.sh
+#
+# Adjust these to your setup (see VPN-SETUP.md):
+TABLE=101                 # dedicated routing table id
+VPN_SUBNET=10.5.0.0/24    # the subnet whose traffic must use the VPN
+
+# $dev and $route_vpn_gateway are provided by OpenVPN in the environment.
+GW="${route_vpn_gateway:-$trusted_ip}"
+DEV="${dev:-tun0}"
+
+# Default route for the VPN table, out through the tunnel.
+ip route replace default dev "$DEV" table "$TABLE"
+[ -n "$GW" ] && ip route replace default via "$GW" dev "$DEV" table "$TABLE" 2>/dev/null
+
+# Send the VPN subnet to that table (idempotent: delete then add).
+ip rule del from "$VPN_SUBNET" lookup "$TABLE" 2>/dev/null
+ip rule add from "$VPN_SUBNET" lookup "$TABLE"
+
+# Flush the route cache so the new rule takes effect immediately.
+ip route flush cache
+exit 0

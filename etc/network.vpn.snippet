@@ -1,0 +1,18 @@
+# UCI example — /etc/config/network
+# A dedicated bridge/interface for the VPN-only Wi-Fi SSID.
+# Apply with `uci`/LuCI; these are illustrative values (see VPN-SETUP.md).
+
+config interface 'vpn'
+	option proto 'static'
+	option device 'br-vpn'
+	option ipaddr '10.5.0.1'
+	option netmask '255.255.255.0'
+
+config device
+	option name 'br-vpn'
+	option type 'bridge'
+	# bridge the VPN SSID's wifi-iface onto this device (set network 'vpn'
+	# on that wifi-iface in /etc/config/wireless)
+
+# The policy-routing rule itself is installed by the OpenVPN route-up hook
+# (openvpn/vpnroute.sh), not here, so it tracks the live tunnel device.

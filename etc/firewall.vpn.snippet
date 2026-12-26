@@ -1,0 +1,20 @@
+# UCI example — /etc/config/firewall
+# A firewall zone for the VPN subnet that masquerades out through the tunnel,
+# with MSS clamping so large packets survive the tunnel MTU.
+
+config zone
+	option name 'vpnzone'
+	list network 'vpn'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'      # clamp MSS to PMTU on this zone
+
+# Allow the VPN SSID to reach the internet through the tunnel.
+config forwarding
+	option src 'vpn'
+	option dest 'wan'
+
+# Note: the tunnel device (tun0) is covered by the wan zone in this setup, so
+# masquerading on 'wan' plus mtu_fix handles egress. Adjust to taste.

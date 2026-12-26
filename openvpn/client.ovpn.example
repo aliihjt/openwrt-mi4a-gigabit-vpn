@@ -1,0 +1,38 @@
+#
+# OpenVPN client template for the split-tunnel setup.
+# Fill in your provider's details. DO NOT commit the real file with keys/creds —
+# copy this to client.ovpn (which .gitignore blocks) and edit there.
+#
+client
+dev tun
+proto udp
+
+# Your provider's server(s). Prefer UDP; list several for resilience.
+remote vpn.example-provider.com 1194 udp
+# remote vpn2.example-provider.com 1194 udp
+
+nobind
+persist-key
+persist-tun
+resolv-retry infinite
+
+# Username/password auth. The watchdog keeps the ACTIVE account in userpass.txt.
+# File format: line 1 = username, line 2 = password.
+auth-user-pass /etc/openvpn/userpass.txt
+
+# --- Split tunnel: don't pull the server's routes; install our own in a hook ---
+script-security 2
+route-nopull
+route-up /etc/openvpn/vpnroute.sh
+
+# Clamp MSS so large packets survive the tunnel MTU.
+# (On OpenWrt this is usually set via the firewall zone instead — see etc/.)
+
+# --- Crypto / inline material: paste your provider's values ---
+remote-cert-tls server
+# <ca>...</ca>
+# <cert>...</cert>   (only if your provider uses client certs)
+# <key>...</key>     (NEVER commit this)
+# <tls-crypt>...</tls-crypt>  (if provided)
+
+verb 3
